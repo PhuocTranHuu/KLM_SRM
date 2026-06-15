@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor Buyer as Chuyên viên Mua hàng
+    participant SRM as Core SRM (Quản lý Báo giá & PO)
+    participant Crawler as Price Scout Backend
+    participant Vendor as Nhà Cung Cấp
+    participant ERP as Hệ thống ERP (Kho)
+
+    %% Khởi tạo yêu cầu
+    ERP->>SRM: Đẩy Yêu cầu Vật tư (PR)
+    Buyer->>SRM: Lọc PR, Lập Yêu cầu Báo giá (RFQ)
+    SRM->>Vendor: Gửi RFQ cho các Vendor phù hợp (Email/Portal)
+    
+    %% Vendor báo giá
+    Vendor-->>SRM: Nộp Báo giá (Nhập tay / Import / Portal)
+    
+    %% Xử lý giá tham chiếu
+    Buyer->>SRM: Kích hoạt phiên Duyệt Báo giá
+    SRM->>Crawler: Trigger API tìm giá tham chiếu (Keyword / SKU)
+    Crawler-->>SRM: Trả về Offers (Giá thấp nhất, Link, Source)
+    
+    %% Đối chiếu & Phê duyệt
+    SRM->>SRM: Mapping dữ liệu & Cảnh báo (Auto-flag nếu Giá Vendor > Thị trường)
+    Buyer->>SRM: Phê duyệt Báo giá tối ưu nhất
+    
+    %% Sinh PO
+    SRM->>SRM: Tự động gom vật tư & Sinh PO theo Vendor (Kế thừa 100% đơn giá)
+    SRM->>Vendor: Xuất bản & Gửi PO chuẩn (PDF)
+    SRM-->>ERP: Đồng bộ trạng thái PO hoàn tất

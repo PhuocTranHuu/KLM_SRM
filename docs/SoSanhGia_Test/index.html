@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Price Scout - So sánh giá nhanh</title>
+  <meta name="description" content="Demo tìm sản phẩm theo tên hoặc mã, lấy dữ liệu từ nguồn cấu hình và hiển thị giá từ thấp đến cao." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="sticky-header">
+    <div class="header-container">
+      <div class="brand">
+        <span class="eyebrow-mini">PROTOTYPE</span>
+        <h1 id="page-title">Price Scout</h1>
+      </div>
+      <form id="searchForm" class="search-form">
+        <div class="search-row">
+          <input id="queryInput" name="q" value="65UA8450PSA" placeholder="Nhập tên sản phẩm hoặc mã sản phẩm..." autocomplete="off" />
+          <button id="searchButton" type="submit">Tìm kiếm</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="app-layout">
+      <!-- Sticky Sidebar -->
+      <aside class="sidebar">
+        <section class="panel sources-panel" aria-label="Nguồn dữ liệu">
+          <div class="panel-head">
+            <h2>Nguồn cấu hình</h2>
+            <span id="sourceCount">0 nguồn bật</span>
+          </div>
+          <div id="sourceList" class="source-list"></div>
+          
+          <!-- Add custom source section -->
+          <div class="add-source-section">
+            <button id="toggleAddSourceBtn" class="btn-sec" type="button">+ Bổ sung nguồn</button>
+            <form id="addSourceForm" class="add-source-form hidden">
+              <input id="newSourceName" placeholder="Tên nguồn (VD: Tiki)" required />
+              <input id="newSourceUrl" placeholder="URL trang chủ (VD: https://tiki.vn)" type="url" required />
+              <div class="form-actions">
+                <button type="submit" class="btn-sub">Thêm</button>
+                <button type="button" id="cancelAddSourceBtn" class="btn-can">Hủy</button>
+              </div>
+            </form>
+          </div>
+
+          <p class="note">Sử dụng proxy CORS. Nguồn Websosanh & DMX cào thật; các nguồn khác chạy tự động.</p>
+        </section>
+
+        <section class="panel status-panel" aria-label="Trạng thái hệ thống">
+          <h2>Trạng thái quét</h2>
+          <div id="statusLog" class="status-log">Sẵn sàng.</div>
+        </section>
+      </aside>
+
+      <!-- Main Results Column -->
+      <section class="results-area">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Kết quả so sánh</p>
+            <h2 id="resultTitle">Chưa tìm kiếm</h2>
+          </div>
+          <div class="stats">
+            <span id="offerCount">0 ưu đãi</span>
+            <span id="bestPrice" class="best-price-badge">—</span>
+          </div>
+        </div>
+        <div id="resultsGrid" class="grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <template id="sourceTpl">
+    <label class="source-item">
+      <input type="checkbox" />
+      <span class="source-meta">
+        <b></b>
+        <small></small>
+      </span>
+    </label>
+  </template>
+
+  <template id="cardTpl">
+    <article class="offer-card">
+      <div class="img-wrap">
+        <img alt="" loading="lazy" />
+      </div>
+      <div class="offer-body">
+        <div class="merchant-row">
+          <span class="merchant"></span>
+          <span class="badge">nguồn</span>
+        </div>
+        <h3></h3>
+        <p class="price"></p>
+        <p class="meta"></p>
+        <a class="visit" target="_blank" rel="noopener noreferrer">Tới nguồn</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
